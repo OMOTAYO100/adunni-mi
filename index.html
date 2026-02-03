@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine? ❤️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+        }
+        .romantic-text {
+            font-family: 'Dancing+Script', cursive;
+        }
+        .heart {
+            position: absolute;
+            color: rgba(255, 105, 180, 0.4);
+            animation: float 6s ease-in infinite;
+            pointer-events: none;
+        }
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            50% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1.5);
+                opacity: 0;
+            }
+        }
+        .animate-pop {
+            animation: pop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        @keyframes pop {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-float-up {
+            animation: floatUp 1s ease-out forwards;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-100px); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-pink-200 to-rose-300 min-h-screen flex items-center justify-center p-4">
+    
+    <div id="hearts-container" class="fixed inset-0 overflow-hidden -z-10"></div>
+
+    <div id="proposal-section" class="text-center p-8 bg-white/80 backdrop-blur-md rounded-3xl shadow-2xl border border-white animate-pop max-w-lg w-full transition-all duration-500">
+        <div class="mb-6">
+            <span class="text-6xl animate-pulse inline-block">💝</span>
+        </div>
+        <h1 class="text-4xl md:text-5xl font-bold text-rose-700 mb-8 romantic-text">Will you be my Valentine? ❤️</h1>
+        
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-6" id="button-group">
+            <button id="yesBtn" onclick="handleYesClick()" class="px-10 py-4 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-full shadow-lg transition-all duration-500 hover:scale-125 hover:rotate-3 active:scale-95 text-xl flex items-center gap-2">
+                Yes 💖
+            </button>
+            <button id="noBtn" class="px-8 py-3 bg-gray-300 text-gray-700 font-bold rounded-full shadow-lg transition-all duration-300 text-lg hover:scale-90 active:scale-75">
+                No 💔
+            </button>
+        </div>
+    </div>
+
+    <div id="success-section" class="hidden text-center p-8 max-w-4xl w-full my-10">
+        <div class="bg-white/80 backdrop-blur-lg rounded-3xl shadow-2xl border border-white p-8 md:p-12 mb-10 animate-pop">
+            <div class="mb-8">
+                <span class="text-8xl animate-bounce inline-block">💝</span>
+            </div>
+            <h2 class="text-5xl md:text-7xl font-bold text-rose-700 mb-8 romantic-text">Yay! I knew you'd say YES! 🥰</h2>
+            
+            <div class="text-left md:text-center space-y-6 text-rose-600 text-lg md:text-xl leading-relaxed max-w-3xl mx-auto italic mb-12">
+                <p class="animate-pop">
+                    My happiness, from the moment we first met, my world has been brighter. You have this incredible way of making even the simplest moments feel like magic. 
+                </p>
+                <p class="animate-pop">
+                    I cherish every laugh we've shared, every dream we've whispered under the stars, and even the quiet silences that only we truly understand. You aren't just my partner; you are my best friend, my confidant, and my greatest adventure.
+                </p>
+                <p class="animate-pop" style="animation-delay: 0.4s;">
+                    The way you care, the way you listen, and the way you always know exactly how to make me smile... it all leaves me in awe of you every single day. I feel so incredibly lucky to walk through life by your side.
+                </p>
+                <p class="animate-pop font-bold text-2xl text-rose-700" style="animation-delay: 0.6s;">
+                    Here's to us—to the snippets, the sneaky memories we've already made, and the thousands more waiting for us. I promise to hold your hand through everything and love you more with every passing heartbeat.
+                </p>
+                <p class="animate-pop text-3xl romantic-text text-rose-700" style="animation-delay: 0.8s;">
+                    Always and Forever, Yours. ✨
+                </p>
+            </div>
+            
+            <h3 class="text-2xl font-bold text-rose-600 mb-8 romantic-text">Our Beautiful Journey</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="group relative overflow-hidden rounded-2xl shadow-xl transition-all duration-700 hover:scale-105 border-4 border-white">
+                    <img src="./images/image-A.jpeg" alt="Memory A" class="w-full h-64 object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-rose-600/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                        <span class="text-white font-bold">Unforgettable Moments 🌊</span>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-2xl shadow-xl transition-all duration-700 hover:scale-105 border-4 border-white">
+                    <img src="./images/image-B.jpeg" alt="Memory B" class="w-full h-64 object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-rose-600/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                        <span class="text-white font-bold">Small Joys ☕</span>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-2xl shadow-xl transition-all duration-700 hover:scale-105 border-4 border-white">
+                    <img src="./images/Image-C.jpeg" alt="Memory C" class="w-full h-64 object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-rose-600/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                        <span class="text-white font-bold">Forever Together 🌹</span>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-2xl shadow-xl transition-all duration-700 hover:scale-105 border-4 border-white">
+                    <img src="./images/image-D.jpeg" alt="Memory D" class="w-full h-64 object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-rose-600/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                        <span class="text-white font-bold">Sweet Memories ✨</span>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-2xl shadow-xl transition-all duration-700 hover:scale-105 border-4 border-white bg-rose-100 lg:col-span-2">
+                    <video class="w-full h-80 object-cover" controls>
+                        <source src="./images/Video-A.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <div class="absolute top-4 left-4 pointer-events-none">
+                        <span class="bg-rose-600 text-white px-3 py-1 rounded-full text-xs font-bold uppercase shadow-lg">Our Story 🎥</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <button onclick="location.reload()" class="bg-white/50 hover:bg-white/80 text-rose-600 font-bold px-6 py-2 rounded-full transition-all hover:shadow-md mb-12">
+            Read it again? ✨
+        </button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
